@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0b0b0c"/>
+  <text x="90" y="245" fill="#d6ad60" font-family="Georgia" font-size="42" font-weight="700">OMAR MOHAMED</text>
+  <text x="90" y="340" fill="#f5f1e8" font-family="Georgia" font-size="72" font-weight="700">Programmer &amp; Developer</text>
+  <text x="90" y="405" fill="#aaa69f" font-family="Arial" font-size="28">2 years of experience</text>
+  <line x1="90" y1="455" x2="1110" y2="455" stroke="#2b2a2d"/>
+</svg>

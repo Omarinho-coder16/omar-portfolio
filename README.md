@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Omar Mohamed Portfolio
 
-## Getting Started
+Production-ready Next.js App Router portfolio for Omar Mohamed.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit portfolio content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All personal, skill, experience, project, social, photo, and CV content is in:
 
-## Learn More
+```text
+src/content/content.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+Missing details are clearly marked `[PLACEHOLDER]`. Add projects as objects in
+the `projects` array. Project filtering is generated from each project's
+`technologies` array.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact email setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The contact form posts to `/api/contact`. The API route validates the request,
+blocks honeypot submissions, applies a basic in-memory IP rate limit, and sends
+email through Resend.
 
-## Deploy on Vercel
+Only you can complete these steps:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Create or sign in to a Resend account.
+2. Create an API key and add it to `.env.local` as `RESEND_API_KEY`.
+3. Set `CONTACT_TO_EMAIL=mindgames765@gmail.com`.
+4. For production, verify your domain in Resend and set
+   `RESEND_FROM_EMAIL` to a sender on that domain. The Resend test sender
+   `onboarding@resend.dev` is suitable only for limited testing and may have
+   recipient restrictions.
+5. Set `NEXT_PUBLIC_SITE_URL` to your final production URL.
+6. Deploy on Vercel and add the same environment variables in Vercel.
+7. Submit the contact form and confirm that the test email arrives at
+   mindgames765@gmail.com.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact form is not fully verified until you receive that test email.
+
+## Quality commands
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+Use `npm run dev` for local browser testing at 360px and desktop widths.

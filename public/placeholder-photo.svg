@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <rect width="800" height="1000" fill="#171719"/>
+  <circle cx="400" cy="350" r="145" fill="#2b2a2d"/>
+  <path d="M160 940c35-205 134-310 240-310s205 105 240 310" fill="#2b2a2d"/>
+  <text x="400" y="505" text-anchor="middle" fill="#d6ad60" font-family="Arial" font-size="28" font-weight="700">PHOTO PLACEHOLDER</text>
+  <text x="400" y="545" text-anchor="middle" fill="#aaa69f" font-family="Arial" font-size="18">Add your photo in content.ts</text>
+</svg>
