@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import { portfolioContent } from "@/content/content";
@@ -147,17 +146,17 @@ export function Portfolio() {
 
       <main>
         <section id="home" className="min-h-screen pt-20">
-          <div className="container-shell grid min-h-[calc(100vh-80px)] items-center gap-12 py-20 lg:grid-cols-[1.2fr_.8fr]">
+          <div className="container-shell grid min-h-[calc(100vh-80px)] items-center py-20">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
               <p className="section-kicker">Programmer & Developer</p>
-              <h1 className="serif mt-5 max-w-3xl text-6xl leading-[0.92] font-semibold sm:text-7xl lg:text-8xl">
+              <h1 className="serif mt-5 max-w-5xl text-6xl leading-[0.92] font-semibold sm:text-7xl lg:text-8xl">
                 Omar <span className="gold-text">Mohamed</span>
               </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
+              <p className="mt-7 max-w-3xl text-lg leading-8 text-[var(--muted)] sm:text-xl">
                 {portfolioContent.headline}
               </p>
               <div className="mt-9 flex flex-wrap gap-4">
@@ -175,21 +174,6 @@ export function Portfolio() {
                 </button>
               </div>
             </motion.div>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="placeholder relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden"
-            >
-              <Image
-                src={portfolioContent.photo.src}
-                alt={portfolioContent.photo.alt}
-                fill
-                sizes="(max-width: 1024px) 90vw, 420px"
-                className="object-cover"
-                priority
-              />
-            </motion.div>
           </div>
         </section>
 
@@ -199,12 +183,20 @@ export function Portfolio() {
               <p className="text-xl leading-9 text-[var(--muted)]">
                 {portfolioContent.bio}
               </p>
-              <p className="mt-6 text-lg leading-8 text-[var(--muted)]">
-                <span className="font-semibold text-[var(--text)]">
-                  Specialty:
-                </span>{" "}
-                {portfolioContent.specialty}
-              </p>
+              <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                {[
+                  ["Responsive", "Mobile-first layouts that work from 360px upward."],
+                  ["Production-ready", "Validation, security, SEO, and deployment considered."],
+                  ["Client-focused", "Clear workflows and practical outcomes."],
+                ].map(([title, description]) => (
+                  <article key={title} className="surface p-5">
+                    <h3 className="serif text-2xl">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                      {description}
+                    </p>
+                  </article>
+                ))}
+              </div>
             </div>
             <div className="surface p-6">
               <p className="section-kicker">Profile</p>
@@ -215,20 +207,20 @@ export function Portfolio() {
                   value={`${portfolioContent.experienceYears} years`}
                 />
                 <Info label="Email" value={portfolioContent.email} />
-                <Info
-                  label="CV"
-                  value={
-                    portfolioContent.cvUrl
-                      ? "CV available"
-                      : "[PLACEHOLDER] Add your CV file and URL"
-                  }
-                />
               </dl>
             </div>
           </motion.div>
         </Section>
 
         <Section id="skills" kicker="Skills" title="Tools and technologies.">
+          <motion.p
+            {...reveal}
+            className="mb-8 max-w-3xl text-base leading-7 text-[var(--muted)]"
+          >
+            These are the tools and delivery capabilities I can use with
+            AI-assisted development to build and publish a project without
+            requiring you to learn each tool yourself.
+          </motion.p>
           <div className="grid gap-5 sm:grid-cols-2">
             {Object.entries(portfolioContent.skills).map(
               ([category, skills], index) => (
@@ -369,8 +361,17 @@ export function Portfolio() {
                 .
               </p>
               <div className="mt-8 space-y-3 text-sm text-[var(--muted)]">
-                <p>GitHub: {portfolioContent.socials.github || "[PLACEHOLDER] Add your GitHub URL"}</p>
-                <p>LinkedIn: {portfolioContent.socials.linkedin || "[PLACEHOLDER] Add your LinkedIn URL"}</p>
+                <p>
+                  GitHub:{" "}
+                  <a
+                    href={portfolioContent.socials.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="gold-text"
+                  >
+                    {portfolioContent.socials.github}
+                  </a>
+                </p>
               </div>
             </div>
             <div className="surface p-6 sm:p-8">
@@ -388,11 +389,6 @@ export function Portfolio() {
               <a href={portfolioContent.socials.github} target="_blank" rel="noreferrer">GitHub</a>
             ) : (
               <span>[PLACEHOLDER] GitHub</span>
-            )}
-            {portfolioContent.socials.linkedin ? (
-              <a href={portfolioContent.socials.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            ) : (
-              <span>[PLACEHOLDER] LinkedIn</span>
             )}
           </div>
         </div>

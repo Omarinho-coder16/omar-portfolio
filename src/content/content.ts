@@ -12,28 +12,50 @@ export const portfolioContent = {
   experienceYears: 2,
   email: "mindgames765@gmail.com",
   headline:
-    "A programmer and developer with 2 years of experience, focused on building useful digital experiences.",
-  specialty:
-    "[PLACEHOLDER] Add your specialty — the kind of products or problems you most enjoy solving.",
+    "A programmer and developer with 2 years of experience, building polished, responsive digital experiences for employers and clients.",
   bio:
-    "Omar Mohamed is a programmer and developer with 2 years of experience. This short bio is ready for you to expand in content.ts.",
-  photo: {
-    src: "/placeholder-photo.svg",
-    alt: "Placeholder profile photo for Omar Mohamed",
-  },
-  cvUrl: "",
+    "Omar Mohamed is a programmer and developer with 2 years of hands-on experience. I focus on clear, useful interfaces, reliable full-stack workflows, and production-ready delivery.",
   skills: {
     Frontend: [
-      "[PLACEHOLDER] Add frontend skills, e.g. React, Next.js, TypeScript",
+      "Next.js App Router",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Responsive mobile-first layouts",
+      "Accessible interfaces",
+      "Dark and light themes",
+      "Motion and reduced-motion support",
+      "SEO metadata and Open Graph",
     ],
     Backend: [
-      "[PLACEHOLDER] Add backend skills, e.g. Node.js, APIs, authentication",
+      "Node.js",
+      "Server API routes",
+      "Server-side form handling",
+      "Zod validation",
+      "Resend email delivery",
+      "Reply-to email workflows",
+      "Honeypot spam protection",
+      "Rate limiting",
+      "Environment variable security",
     ],
     Databases: [
-      "[PLACEHOLDER] Add database skills, e.g. PostgreSQL, MongoDB",
+      "Database integration when a project requires it",
+      "Data modeling and structured content",
+      "CRUD workflow planning",
+      "Environment-based configuration",
     ],
     Tools: [
-      "[PLACEHOLDER] Add tools, e.g. Git, Docker, VS Code",
+      "Git",
+      "GitHub",
+      "Vercel",
+      "VS Code",
+      "npm",
+      "GitHub repository setup",
+      "Vercel deployment",
+      "Production environment setup",
+      "Lighthouse-focused performance work",
+      "Browser and responsive testing",
+      "README and setup documentation",
     ],
   },
   experience: [
@@ -44,24 +66,10 @@ export const portfolioContent = {
         "Hands-on programming and development experience. Add employers, roles, achievements, and dates in content.ts.",
       placeholder: true,
     },
-    {
-      period: "[PLACEHOLDER]",
-      title: "Work history",
-      description:
-        "Add your work history, employers, roles, dates, and responsibilities.",
-      placeholder: true,
-    },
-    {
-      period: "[PLACEHOLDER]",
-      title: "Education",
-      description:
-        "Add your education, institution, qualification, and dates.",
-      placeholder: true,
-    },
   ],
   projects: [] as Project[],
   socials: {
-    github: "",
+    github: "https://github.com/Omarinho-coder16",
     linkedin: "",
   },
 } as const;
