@@ -72,6 +72,13 @@ export const portfolioContent = {
         "Developed a demo ecommerce experience for a modern clothing brand, including product listings, quick-add cart interactions, category browsing, newsletter signup, order/contact areas, and demo checkout.",
       liveUrl: "https://nova-wear-website.vercel.app",
     },
+    {
+      period: "Cinema booking project",
+      title: "Nova Cinema — Interactive Movie Reservations",
+      description:
+        "Built a cinema appointment and booking website with day, movie, and showtime selection, seat reservation flow, demo checkout, login/sign-up, and logout options.",
+      liveUrl: "https://nova-cinema-one.vercel.app",
+    },
   ],
   projects: [] as Project[],
   socials: {
