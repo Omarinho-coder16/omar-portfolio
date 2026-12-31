@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import { portfolioContent } from "@/content/content";
 import { ContactForm } from "@/components/contact-form";
@@ -10,7 +10,6 @@ const navItems = [
   ["About", "about"],
   ["Skills", "skills"],
   ["Experience", "experience"],
-  ["Projects", "projects"],
   ["Contact Me", "contact"],
 ] as const;
 
@@ -20,7 +19,6 @@ export function Portfolio() {
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [filter, setFilter] = useState("All");
   const [year, setYear] = useState(2026);
 
   useEffect(() => {
@@ -50,18 +48,6 @@ export function Portfolio() {
     });
     return () => observer.disconnect();
   }, []);
-
-  const technologies = useMemo(
-    () =>
-      ["All", ...new Set(portfolioContent.projects.flatMap((p) => p.technologies))],
-    [],
-  );
-  const filteredProjects =
-    filter === "All"
-      ? portfolioContent.projects
-      : portfolioContent.projects.filter((project) =>
-          project.technologies.includes(filter),
-        );
 
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
@@ -161,7 +147,7 @@ export function Portfolio() {
               </p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <button
-                  onClick={() => navigate("projects")}
+                  onClick={() => navigate("experience")}
                   className="min-h-12 rounded-sm bg-[var(--gold)] px-6 font-bold text-[#111] transition hover:bg-[var(--gold-strong)]"
                 >
                   View my work
@@ -279,79 +265,6 @@ export function Portfolio() {
               </motion.article>
             ))}
           </div>
-        </Section>
-
-        <Section id="projects" kicker="Projects" title="Selected work.">
-          {portfolioContent.projects.length === 0 ? (
-            <motion.div {...reveal} className="placeholder p-8 text-center">
-              <p className="section-kicker">[PLACEHOLDER]</p>
-              <h3 className="serif mt-3 text-3xl">Projects coming soon</h3>
-              <p className="mx-auto mt-3 max-w-xl text-[var(--muted)]">
-                Add project names, descriptions, technologies, live links, and
-                source links to content.ts.
-              </p>
-            </motion.div>
-          ) : (
-            <>
-              <div className="mb-8 flex flex-wrap gap-3">
-                {technologies.map((technology) => (
-                  <button
-                    key={technology}
-                    onClick={() => setFilter(technology)}
-                    className={`rounded-full border px-4 py-2 text-sm ${filter === technology ? "border-[var(--gold)] bg-[var(--gold)] text-[#111]" : "border-[var(--line)] text-[var(--muted)]"}`}
-                  >
-                    {technology}
-                  </button>
-                ))}
-              </div>
-              <div className="grid gap-6 md:grid-cols-2">
-                {filteredProjects.map((project) => (
-                  <motion.article
-                    key={project.name}
-                    {...reveal}
-                    className="surface p-7"
-                  >
-                    <h3 className="serif text-3xl">{project.name}</h3>
-                    <p className="mt-4 leading-7 text-[var(--muted)]">
-                      {project.description}
-                    </p>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.technologies.map((technology) => (
-                        <span
-                          key={technology}
-                          className="rounded-full border border-[var(--line)] px-3 py-1 text-xs"
-                        >
-                          {technology}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="mt-6 flex gap-5">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="gold-text font-semibold"
-                        >
-                          Live project ↗
-                        </a>
-                      )}
-                      {project.sourceUrl && (
-                        <a
-                          href={project.sourceUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="gold-text font-semibold"
-                        >
-                          Source ↗
-                        </a>
-                      )}
-                    </div>
-                  </motion.article>
-                ))}
-              </div>
-            </>
-          )}
         </Section>
 
         <Section id="contact" kicker="Contact Me" title="Let’s start a conversation.">
