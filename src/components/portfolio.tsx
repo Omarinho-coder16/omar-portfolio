@@ -266,6 +266,16 @@ export function Portfolio() {
                 <p className="mt-3 max-w-2xl leading-7 text-[var(--muted)]">
                   {item.description}
                 </p>
+                {"liveUrl" in item && item.liveUrl && (
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-block gold-text font-semibold"
+                  >
+                    View live website ↗
+                  </a>
+                )}
               </motion.article>
             ))}
           </div>

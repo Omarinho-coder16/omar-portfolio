@@ -63,8 +63,14 @@ export const portfolioContent = {
       period: "2 years",
       title: "Programming and development experience",
       description:
-        "Hands-on programming and development experience. Add employers, roles, achievements, and dates in content.ts.",
-      placeholder: true,
+        "Two years of hands-on programming and development experience, with a focus on clear interfaces, reliable workflows, and practical digital products.",
+    },
+    {
+      period: "Ecommerce project",
+      title: "Nova Wear — Ecommerce Website",
+      description:
+        "Developed a demo ecommerce experience for a modern clothing brand, including product listings, quick-add cart interactions, category browsing, newsletter signup, order/contact areas, and demo checkout.",
+      liveUrl: "https://nova-wear-website.vercel.app",
     },
   ],
   projects: [] as Project[],
